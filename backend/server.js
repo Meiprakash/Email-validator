@@ -1,30 +1,37 @@
 import emailValidation from "./Validations/emailValidation.js";
-import express from 'express'
+import express from "express";
+import cors from "cors";
 
-const app = express()
-app.use(express.json())
+const app = express();
+app.use(express.json());
+app.use(cors());
 
-app.get("/", (req, res) => {
-    console.log("This is for get");
-    
-})
-//This is for Check Email validation.
-app.post("/email-validate",async (req, res) => {
-    try {
-        const { email } = req.body
-        const emailStatus = await emailValidation(email)
-        res.send({
-            Email:email,
-            EmailStatus: emailStatus,
-         })
-       
-        
-    } catch (error) {
-        console.log("Error ocur while email validations");
-        
+// BULK Email Validation
+app.post("/validate-bulk", async (req, res) => {
+  try {
+    const { emails } = req.body;
+
+    if (!emails || !Array.isArray(emails)) {
+      return res.status(400).send({ error: "Emails must be an array" });
     }
-})
+
+    const results = [];
+
+    for (const email of emails) {
+      const emailStatus = await emailValidation(email);
+      results.push({
+        email,
+        ...emailStatus,
+      });
+    }
+
+    res.send({ results });
+  } catch (error) {
+    console.log("Error during bulk validation:", error);
+    res.status(500).send({ error: "Server error while bulk validation" });
+  }
+});
 
 app.listen(3000, () => {
-    console.log("This is server runniung on port 3000");
-})
+  console.log("Bulk Email Validator running on port 3000");
+});
