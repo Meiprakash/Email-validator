@@ -1,0 +1,105 @@
+/* Container */
+.container {
+  width: 400px;
+  padding: 26px;
+  font-family: Arial, sans-serif;
+  background: #c0cfc2;
+  border-radius: 2px;
+}
+
+/* Title */
+.title {
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 12px;
+  color: #1e3a8a;
+}
+
+/* Input area */
+.input-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+    margin-right: 14px;
+
+}
+
+.email-box {
+  width: 100%;
+  height: 120px;
+  padding: 10px;
+  margin-right: 5px;
+  font-size: 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  resize: none;
+  outline: none;
+}
+
+.email-box:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.3);
+}
+
+/* Button */
+.validate-btn {
+  width: 100%;
+  padding: 10px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.validate-btn:hover {
+  background: #1e40af;
+}
+
+/* Results */
+.results {
+  margin-top: 16px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.results-table th {
+  background: #e5e7eb;
+  text-align: left;
+  padding: 8px;
+  font-size: 14px;
+}
+
+.results-table td {
+  padding: 8px;
+  font-size: 13px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Status badges */
+.success {
+  background: #16a34a;
+  padding: 4px 10px;
+  color: white;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.error {
+  background: #dc2626;
+  padding: 4px 10px;
+  color: white;
+  border-radius: 999px;
+  font-size: 12px;
+}
