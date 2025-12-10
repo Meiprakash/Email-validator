@@ -7,7 +7,7 @@ function App() {
 
   const handleValidation = async () => {
     const emails = email
-      .split("\n") // FIXED
+      .split("\n") 
       .map((e) => e.trim())
       .filter((e) => e.length > 0);
 
