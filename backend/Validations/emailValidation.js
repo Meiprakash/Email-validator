@@ -118,9 +118,12 @@
 
 
 import axios from "axios";
+import "dotenv/config";
+
+const REACHER_API = process.env.REACHER_API || "https://localhost:8080"
 export default async function emailValidation(email){
   try {
-    const response = await axios.post("http://localhost:8080/v1/check_email", {
+    const response = await axios.post(`${REACHER_API}/v1/check_email`, {
       to_email : email,
     });
 
