@@ -235,6 +235,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import "./App.css";
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 function Navbar() {
   return (
@@ -300,7 +301,7 @@ export default function App() {
     if (tags.length === 0) return;
     setLoading(true);
     try {
-      const res = await axios.post("http://localhost:3000/validate-bulk", {
+      const res = await axios.post(`${BACKEND_URL}/validate-bulk`, {
         emails: tags,
       });
       setResults(res.data.results || []);
