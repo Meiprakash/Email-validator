@@ -39,11 +39,7 @@
 //     setTags(tags.filter((t) => t !== value));
 //   };
 
-//   const clearAll = () => {
-//     setTags([]);
-//     setResults([]);
-//     setDraft("");
-//   };
+//   
 
 //   // Validate -> call backend
 //   const handleValidate = async () => {
