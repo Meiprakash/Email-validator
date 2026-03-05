@@ -2,11 +2,7 @@
 // import axios from "axios";
 // import "./App.css";
 
-// export default function App() {
-//   const [draft, setDraft] = useState(""); // current input
-//   const [tags, setTags] = useState([]); // email chips
-//   const [results, setResults] = useState([]); // API results
-//   const [busy, setBusy] = useState(false);
+
 
 //   // add tag (called on Enter or programmatically)
 //   const addTag = (raw) => {
